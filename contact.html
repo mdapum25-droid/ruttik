@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Web Design for Beginners</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: antiquewhite;
+            color: #2f3338;
+        }
+
+        header {
+            background: #4e647c;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 36px;
+        }
+
+        nav a {
+            color: aliceblue;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .contact-card {
+            width: 100%;
+            max-width: 560px;
+            background-color: aliceblue;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 2px 6px 16px rgba(78, 100, 124, 0.25);
+        }
+
+        .contact-card h1 {
+            font-size: 42px;
+            color: #4e647c;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .contact-card .subtitle {
+            text-align: center;
+            color: gray;
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+            color: #0b0c0e;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            font-size: 16px;
+            padding: 14px 16px;
+            border: 1px solid #c3ccd6;
+            border-radius: 5px;
+            background-color: white;
+            color: #2f3338;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4e647c;
+            box-shadow: 0 0 0 3px rgba(78, 100, 124, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .submit-btn {
+            width: 100%;
+            font-size: 22px;
+            background-color: rgb(7, 44, 32);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: rgb(12, 66, 48);
+        }
+
+        .form-message {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            color: rgb(7, 44, 32);
+        }
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+            nav a {
+                margin: 0 12px;
+            }
+            .contact-card {
+                padding: 28px 20px;
+            }
+            .contact-card h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h2>Web Design for Beginners</h2>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#">About</a>
+            <a href="#">Service</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <main class="contact-section">
+        <div class="contact-card">
+            <h1>Contact Us</h1>
+            <p class="subtitle">We&apos;d love to hear from you. Send us a message!</p>
+
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+
+                <p class="form-message" id="formMessage">Thanks! Your message has been sent.</p>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Here you would normally send the data to a server.
+            formMessage.style.display = 'block';
+            form.reset();
+
+            setTimeout(function () {
+                formMessage.style.display = 'none';
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
